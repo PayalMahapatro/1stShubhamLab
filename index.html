@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Lab - Capturing Moments, Framing Memories</title>
+    <meta name="description" content="Professional photography services in Mumbai for weddings, engagements, maternity, portraits, and more. Capturing your moments, framing your memories.">
+    <meta name="keywords" content="wedding photography, photographer in mumbai, shubham lab, engagement photos, portrait studio">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://placehold.co/32x32/FFD700/000000?text=SL" type="image/x-icon">
+
+    <style>
+        /* Custom styles */
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .accent-yellow {
+            color: #FFD700;
+        }
+        .bg-accent-yellow {
+            background-color: #FFD700;
+        }
+        .border-accent-yellow {
+            border-color: #FFD700;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x1080/333333/555555?text=Beautiful+Wedding+Photo');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 85vh;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+         .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            user-select: none;
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 50%;
+        }
+        .prev { left: 15px; }
+        .next { right: 15px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Hero Section -->
+    <header id="home" class="hero-bg h-screen flex flex-col items-center justify-center text-center p-4">
+        <h1 class="font-serif-display text-5xl md:text-7xl lg:text-8xl">
+            Shubham <span class="accent-yellow">Lab</span>
+        </h1>
+        <p class="mt-4 text-lg md:text-2xl max-w-2xl">
+            Capturing your moments, framing your memories.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+            <a href="#portfolio" class="px-8 py-3 bg-accent-yellow text-black font-semibold rounded-lg shadow-lg hover:bg-yellow-400 transition duration-300">
+                View Portfolio
+            </a>
+            <a href="#contact" class="px-8 py-3 border-2 border-accent-yellow text-white font-semibold rounded-lg hover:bg-accent-yellow hover:text-black transition duration-300">
+                Book Now
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h2 class="font-serif-display text-4xl mb-4">About <span class="accent-yellow">Us</span></h2>
+                    <p class="text-gray-300 mb-4">
+                        With over two decades of passion and dedication, Shubham Lab has been more than just a photography studio; it's a place where moments are transformed into timeless art. Founded by a visionary with a keen eye for detail, we specialize in capturing the essence of your most cherished occasions.
+                    </p>
+                    <p class="text-gray-300">
+                        Our philosophy is simple: to blend professionalism with a personal touch, ensuring every photograph tells a unique and beautiful story. We believe in creating an experience that is as memorable as the photos themselves.
+                    </p>
+                </div>
+                <div class="order-1 md:order-2 flex justify-center">
+                    <img src="FounderPhoto.jpeg" alt="Founder of Shubham Lab" class="rounded-lg shadow-2xl w-full max-w-sm object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="font-serif-display text-4xl text-center mb-12">Our <span class="accent-yellow">Work</span></h2>
+                
+                <!-- Filter Buttons -->
+                <div class="flex justify-center flex-wrap gap-2 mb-12">
+                    <button class="filter-btn active px-6 py-2 bg-accent-yellow text-black rounded-full font-semibold" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2 border border-accent-yellow text-white rounded-full font-semibold" data-filter="weddings">Weddings 💍</button>
+                    <button class="filter-btn px-6 py-2 border border-accent-yellow text-white rounded-full font-semibold" data-filter="engagements">Engagements 💑</button>
+                    <button class="filter-btn px-6 py-2 border border-accent-yellow text-white rounded-full font-semibold" data-filter="maternity">Maternity 🤰</button>
+                    <button class="filter-btn px-6 py-2 border border-accent-yellow text-white rounded-full font-semibold" data-filter="portraits">Portraits 📷</button>
+                    <button class="filter-btn px-6 py-2 border border-accent-yellow text-white rounded-full font-semibold" data-filter="passport">Passport Photos 🪪</button>
+                </div>
+
+                <!-- Image Gallery -->
+                <div id="gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Images will be dynamically inserted here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="font-serif-display text-4xl text-center mb-12">Happy <span class="accent-yellow">Clients</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-lg">
+                        <p class="text-gray-300 italic mb-4">"Shubham Lab captured our wedding day perfectly. The photos are stunning and truly tell the story of our special day. Highly professional and a joy to work with!"</p>
+                        <p class="font-bold text-right accent-yellow">- Priya & Rohan S.</p>
+                    </div>
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-lg">
+                        <p class="text-gray-300 italic mb-4">"The maternity shoot was an amazing experience. They made me feel so comfortable and beautiful. The pictures are something we will cherish forever."</p>
+                        <p class="font-bold text-right accent-yellow">- Anjali K.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900/50">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="font-serif-display text-4xl mb-4">Get In <span class="accent-yellow">Touch</span></h2>
+                    <p class="text-gray-300 mb-8">Ready to capture your next big moment? Contact us directly. We'd love to hear from you.</p>
+                    <div class="mt-8 flex items-center space-x-6">
+                        <a href="tel:+919967711192" class="flex items-center space-x-2 text-lg hover:accent-yellow transition duration-300">
+                            <span>📞</span>
+                            <span>+91 99677 11192</span>
+                        </a>
+                        <a href="https://wa.me/919967711192" target="_blank" class="flex items-center space-x-2 text-lg hover:accent-yellow transition duration-300">
+                            <span>💬</span>
+                            <span>WhatsApp</span>
+                        </a>
+                         
+                    </div>
+                    <a href="tel:+919967788092" class="flex items-center space-x-2 text-lg hover:accent-yellow transition duration-300">
+                            <span>📞</span>
+                            <span>+91 99677 88092</span>
+                        </a>
+                        <a href="https://wa.me/919967788092" target="_blank" class="flex items-center space-x-2 text-lg hover:accent-yellow transition duration-300">
+                            <span>💬</span>
+                            <span>WhatsApp</span>
+                        </a>
+                </div>
+                <div>
+                    <h3 class="font-serif-display text-2xl mb-4">Our <span class="accent-yellow">Location</span></h3>
+                    <p class="text-gray-300 mb-4">SHOP NO 3 OM ENCLAVE OPP HDFC BANK NEAR LAXMI HOTEL SEC 7 KOPERKHAIRANE 400709</p>
+                    <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-lg">
+                        <iframe src="https://www.google.com/maps/embed?pb=!4v1754729798076!6m8!1m7!1seZqWiDwLi1F6zPNUFyU5Qg!2m2!1d19.10153225363911!2d73.00432511410645!3f80.19!4f-3.3299999999999983!5f0.7820865974627469" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-6 text-center text-gray-400">
+        <p>&copy; 2024 Shubham Lab. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Lightbox Structure -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-nav prev">&#10094;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <span class="lightbox-nav next">&#10095;</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const gallery = document.getElementById('gallery');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // --- Image Data ---
+            // In a real project, you'd probably fetch this from a server.
+            // Using placehold.co for demonstration.
+            const images = [
+                { src: 'Wedding1.jpeg', category: 'weddings', alt: 'Wedding Photography by Shubham Lab Mumbai' },
+                { src: 'Eng1.jpeg', category: 'engagements', alt: 'Engagement Photography by Shubham Lab Mumbai' },
+                { src: 'Maa1.jpeg', category: 'maternity', alt: 'Maternity Photography by Shubham Lab Mumbai' },
+                { src: 'Port1.jpeg', category: 'portraits', alt: 'Portrait Photography by Shubham Lab Mumbai' },
+                { src: 'Pass1.jpeg', category: 'passport', alt: 'Passport Photo Service by Shubham Lab Mumbai' },
+                { src: 'Wedding2.jpeg', category: 'weddings', alt: 'Couple Photography by Shubham Lab Mumbai' },
+                { src: 'Eng2.jpeg', category: 'engagements', alt: 'Pre-wedding Shoot by Shubham Lab Mumbai' },
+                { src: 'Maa2.jpeg', category: 'maternity', alt: 'Baby Bump Photography by Shubham Lab Mumbai' },
+                { src: 'Port2.jpeg', category: 'portraits', alt: 'Professional Headshot by Shubham Lab Mumbai' },
+                { src: 'Wedding3.jpeg', category: 'weddings', alt: 'Bridal Photography by Shubham Lab Mumbai' },
+                { src: 'Eng3.jpeg', category: 'engagements', alt: 'Couple Portrait by Shubham Lab Mumbai' },
+                { src: 'Maa3.jpeg', category: 'maternity', alt: 'Pregnancy Photoshoot by Shubham Lab Mumbai' },
+                { src: 'Pass4.jpeg', category: 'passport', alt: 'Passport Photo Service by Shubham Lab Mumbai' },
+                { src: 'Port3.jpeg', category: 'portraits', alt: 'Family Portrait by Shubham Lab Mumbai' },
+                { src: 'Wedding4.jpeg', category: 'weddings', alt: 'Wedding Ceremony by Shubham Lab Mumbai' },
+                { src: 'Pass2.jpeg', category: 'passport', alt: 'ID Photo Service by Shubham Lab Mumbai' },
+                { src: 'Eng4.jpeg', category: 'engagements', alt: 'Proposal Photography by Shubham Lab Mumbai' },
+                { src: 'Maa4.jpeg', category: 'maternity', alt: 'Newborn Photography by Shubham Lab Mumbai' },
+                { src: 'Pass5.jpeg', category: 'passport', alt: 'Passport Photo Service by Shubham Lab Mumbai' },
+                { src: 'Port4.jpeg', category: 'portraits', alt: 'Corporate Headshot by Shubham Lab Mumbai' },
+                { src: 'Wedding5.jpeg', category: 'weddings', alt: 'Wedding Reception by Shubham Lab Mumbai' },
+                { src: 'Eng5.jpeg', category: 'engagements', alt: 'Save the Date Photoshoot by Shubham Lab Mumbai' },
+                { src: 'Maa5.jpeg', category: 'maternity', alt: 'Maternity Portrait by Shubham Lab Mumbai' },
+                { src: 'Port5.jpeg', category: 'portraits', alt: 'Fashion Portrait by Shubham Lab Mumbai' },
+                { src: 'Wedding6.jpeg', category: 'weddings', alt: 'Groom Photography by Shubham Lab Mumbai' },
+                { src: 'Eng6.jpeg', category: 'engagements', alt: 'Candid Engagement Photo by Shubham Lab Mumbai' },
+                { src: 'Maa6.jpeg', category: 'maternity', alt: 'Outdoor Maternity Shoot by Shubham Lab Mumbai' },
+                { src: 'Port6.jpeg', category: 'portraits', alt: 'Creative Portrait by Shubham Lab Mumbai' },
+                { src: 'Wedding7.jpeg', category: 'weddings', alt: 'Wedding Details Photography by Shubham Lab Mumbai' },
+                { src: 'Pass3.jpeg', category: 'passport', alt: 'Visa Photo Service by Shubham Lab Mumbai' },
+                { src: 'Eng7.jpeg', category: 'engagements', alt: 'Romantic Couple Shoot by Shubham Lab Mumbai' },
+                { src: 'Wedding8.jpeg', category: 'weddings', alt: 'Candid Wedding Photography by Shubham Lab Mumbai' },
+                { src: 'Eng8.jpeg', category: 'engagements', alt: 'Romantic Couple Shoot by Shubham Lab Mumbai' },
+                { src: 'Wedding9.jpeg', category: 'weddings', alt: 'Candid Wedding Photography by Shubham Lab Mumbai' },
+                { src: 'Pass6.jpeg', category: 'passport', alt: 'Passport Photo Service by Shubham Lab Mumbai' },
+                { src: 'Port7.jpeg', category: 'portraits', alt: 'Creative Portrait by Shubham Lab Mumbai' },
+            ];
+            
+            let currentImageIndex = 0;
+            let currentFilteredImages = [];
+
+            // --- Gallery Filtering Logic ---
+            function displayImages(filter) {
+                gallery.innerHTML = '';
+                currentFilteredImages = images.filter(image => filter === 'all' || image.category === filter);
+                
+                currentFilteredImages.forEach((image, index) => {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = `gallery-item relative overflow-hidden rounded-lg cursor-pointer group`;
+                    imgContainer.dataset.category = image.category;
+                    imgContainer.dataset.index = index;
+
+                    const imgElement = document.createElement('img');
+                    imgElement.src = image.src;
+                    imgElement.alt = image.alt;
+                    imgElement.className = 'w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-300';
+                    imgElement.loading = 'lazy'; // Lazy loading for performance
+
+                    const overlay = document.createElement('div');
+                    overlay.className = 'absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 flex items-center justify-center transition-all duration-300';
+                    
+                    const overlayText = document.createElement('span');
+                    overlayText.className = 'text-white text-lg font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 capitalize';
+                    overlayText.textContent = image.category.replace(/s$/, '');
+
+                    overlay.appendChild(overlayText);
+                    imgContainer.appendChild(imgElement);
+                    imgContainer.appendChild(overlay);
+                    gallery.appendChild(imgContainer);
+
+                    imgContainer.addEventListener('click', () => {
+                        openLightbox(index);
+                    });
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button style
+                    document.querySelector('.filter-btn.active').classList.remove('active', 'bg-accent-yellow', 'text-black');
+                    document.querySelector('.filter-btn.active').classList.add('border', 'border-accent-yellow', 'text-white');
+                    btn.classList.add('active', 'bg-accent-yellow', 'text-black');
+                    btn.classList.remove('border', 'border-accent-yellow', 'text-white');
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    displayImages(filter);
+                });
+            });
+
+            // --- Lightbox Logic ---
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeBtn = document.querySelector('.lightbox-close');
+            const prevBtn = document.querySelector('.lightbox-nav.prev');
+            const nextBtn = document.querySelector('.lightbox-nav.next');
+
+            function openLightbox(index) {
+                currentImageIndex = index;
+                lightboxImg.src = currentFilteredImages[currentImageIndex].src;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+
+            function closeLightbox() {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            function showNextImage() {
+                currentImageIndex = (currentImageIndex + 1) % currentFilteredImages.length;
+                lightboxImg.src = currentFilteredImages[currentImageIndex].src;
+            }
+
+            function showPrevImage() {
+                currentImageIndex = (currentImageIndex - 1 + currentFilteredImages.length) % currentFilteredImages.length;
+                lightboxImg.src = currentFilteredImages[currentImageIndex].src;
+            }
+
+            closeBtn.addEventListener('click', closeLightbox);
+            nextBtn.addEventListener('click', showNextImage);
+            prevBtn.addEventListener('click', showPrevImage);
+            
+            // Close lightbox on clicking the background
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Keyboard navigation for lightbox
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.style.display === 'flex') {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') showNextImage();
+                    if (e.key === 'ArrowLeft') showPrevImage();
+                }
+            });
+
+
+            // Initial display
+            displayImages('all');
+        });
+    </script>
+
+</body>
+</html>
